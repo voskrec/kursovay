@@ -103,3 +103,70 @@ def move_item():
         print(f"Ошибка при перемещении: {e}")
 
 
+def delete_item():
+    """Удаление файла или папки."""
+    target = input("Что удалить (имя файла или папки): ").strip()
+
+    # Проверяем, что то, что хотим удалить, существует
+    if not os.path.exists(target):
+        print("Ошибка: такого файла или папки нет.")
+        return
+
+    # Спрашиваем подтверждение, чтобы не удалить случайно
+    confirm = input(f"Точно удалить '{target}'? (да/нет): ").strip().lower()
+    if confirm != "да":
+        print("Удаление отменено.")
+        return
+
+    try:
+        if os.path.isdir(target):
+            # Удаляем папку вместе со всем содержимым
+            shutil.rmtree(target)
+            print(f"Папка '{target}' удалена.")
+        else:
+            os.remove(target)  # удаляем файл
+            print(f"Файл '{target}' удален.")
+    except PermissionError:
+        print("Ошибка: нет прав для удаления (возможно, файл открыт в другой программе).")
+    except Exception as e:
+        print(f"Ошибка при удалении: {e}")
+
+
+def main():
+    """Главная функция: показывает меню и запускает выбранное действие."""
+    # Цикл работает, пока пользователь не выберет пункт 0
+    while True:
+        print("\n=== ФАЙЛОВЫЙ МЕНЕДЖЕР ===")
+        print("1. Показать файлы в текущей папке")
+        print("2. Перейти в другую папку")
+        print("3. Создать папку")
+        print("4. Копировать файл или папку")
+        print("5. Переместить / переименовать")
+        print("6. Удалить файл или папку")
+        print("0. Выход")
+
+        choice = input("\nВыберите действие: ").strip()
+
+        # Вызываем функцию, которая соответствует выбранному пункту
+        if choice == "1":
+            show_files()
+        elif choice == "2":
+            change_directory()
+        elif choice == "3":
+            create_folder()
+        elif choice == "4":
+            copy_item()
+        elif choice == "5":
+            move_item()
+        elif choice == "6":
+            delete_item()
+        elif choice == "0":
+            print("Выход из программы.")
+            break
+        else:
+            print("Неизвестная команда, введите цифру от 0 до 6.")
+
+
+# Запускаем меню только если файл запущен напрямую
+if __name__ == "__main__":
+    main()
