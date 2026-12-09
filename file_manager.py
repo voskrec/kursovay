@@ -46,3 +46,17 @@ def change_directory():
         print("Ошибка: нет прав доступа к этой папке.")
 
 
+def create_folder():
+    """Создание новой папки."""
+    name = input("Введите название новой папки: ").strip()
+    # Пустое имя папки создать нельзя
+    if not name:
+        print("Имя не может быть пустым.")
+        return
+    try:
+        os.mkdir(name)  # создаём папку
+        print(f"Папка '{name}' создана.")
+    except FileExistsError:
+        print("Ошибка: папка с таким именем уже есть.")
+
+
