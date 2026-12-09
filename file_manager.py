@@ -60,3 +60,28 @@ def create_folder():
         print("Ошибка: папка с таким именем уже есть.")
 
 
+def copy_item():
+    """Копирование файла или папки."""
+    src = input("Что копируем (имя файла или папки): ").strip()  # откуда
+    dst = input("Куда копируем (новое имя или путь): ").strip()  # куда
+    if os.path.exists(dst):
+        print("Ошибка: такой файл или папка уже есть.")
+        return
+    try:
+        if os.path.isdir(src):
+            # Папку копируем целиком вместе с содержимым
+            shutil.copytree(src, dst)
+            print(f"Папка '{src}' скопирована в '{dst}'.")
+        elif os.path.isfile(src):
+            # Файл копируем вместе с датой изменения
+            shutil.copy2(src, dst)
+            print(f"Файл '{src}' скопирован в '{dst}'.")
+        else:
+            print("Ошибка: исходный файл или папка не найдены.")
+    except FileExistsError:
+        print("Ошибка: папка назначения уже существует.")
+    except Exception as e:
+        # Любая другая ошибка, например нет прав доступа
+        print(f"Не удалось скопировать: {e}")
+
+
