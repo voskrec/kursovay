@@ -31,3 +31,18 @@ def show_files():
             print(f"[ФАЙЛ]  {item} ({size} байт)")
     print("-" * 40)
 
+
+def change_directory():
+    """Переход в другую папку."""
+    path = input("Введите путь или имя папки (.. чтобы вернуться назад): ").strip()
+    try:
+        os.chdir(path)  # меняем текущую папку
+        print(f"Перешли в: {os.getcwd()}")
+    except FileNotFoundError:
+        print("Ошибка: такой папки не существует.")
+    except NotADirectoryError:
+        print("Ошибка: это файл, а не папка.")
+    except PermissionError:
+        print("Ошибка: нет прав доступа к этой папке.")
+
+
